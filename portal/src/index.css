@@ -1,0 +1,307 @@
+/* ============ 设计令牌 Design Tokens ============ */
+:root {
+  --color-bg: #020b13;
+  --color-bg-deep: #010812;
+  --color-cream: #eee5d5;
+  --color-muted: #b3aaa0;
+  --color-amber: #d69a52;
+  --color-amber-bright: #edbd79;
+  --color-cyan: #28c5d4;
+  --color-line: rgba(238, 229, 213, 0.1);
+
+  --font-display: "Cormorant Garamond", Georgia, "Songti SC", "SimSun", serif;
+  --font-mono: "IBM Plex Mono", "SFMono-Regular", Consolas, "Courier New", monospace;
+  --font-zh: "Noto Serif SC", "Songti SC", "SimSun", Georgia, serif;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur: 0.35s;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--color-bg);
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-zh);
+  color: var(--color-cream);
+  line-height: 1.7;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  /* 背景四层：两团氛围光晕 + 两层点阵纹理，最后是底色 */
+  background:
+    radial-gradient(ellipse at -8% -4%, rgba(214, 154, 82, 0.09), transparent 34%),
+    radial-gradient(ellipse at 88% 42%, rgba(40, 197, 212, 0.06), transparent 60%),
+    radial-gradient(rgba(214, 154, 82, 0.5) 0.5px, transparent 0.7px),
+    radial-gradient(rgba(40, 197, 212, 0.4) 0.4px, transparent 0.5px),
+    var(--color-bg);
+  background-size: auto, auto, 26px 26px, 26px 26px, auto;
+  background-attachment: fixed;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  letter-spacing: 0.08em;
+}
+
+.container {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 6vw;
+}
+
+/* ============ 顶栏 Header ============ */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(2, 11, 19, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 18px;
+  padding-bottom: 18px;
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.brand-mark {
+  color: var(--color-amber-bright);
+  font-size: 13px;
+}
+
+.brand-name {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+}
+
+.brand-zh {
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+.nav {
+  display: flex;
+  gap: 26px;
+}
+
+.nav-link {
+  font-size: 14px;
+  color: var(--color-muted);
+  transition: color var(--dur) var(--ease-out);
+}
+
+.nav-link:hover {
+  color: var(--color-amber-bright);
+}
+
+.nav-en {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: rgba(238, 229, 213, 0.4);
+  margin-left: 6px;
+}
+
+/* ============ Hero ============ */
+.hero {
+  padding: clamp(72px, 12vh, 130px) 0 clamp(48px, 8vh, 84px);
+}
+
+.hero-label {
+  font-size: 12px;
+  color: var(--color-amber);
+  margin-bottom: 24px;
+}
+
+.hero-name {
+  font-family: var(--font-display);
+  font-size: clamp(44px, 8vw, 88px);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1.05;
+}
+
+.hero-name-en {
+  display: block;
+  margin-top: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.36em;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  color: var(--color-muted);
+}
+
+.hero-tagline {
+  margin-top: 32px;
+  font-size: clamp(18px, 3vw, 24px);
+  color: var(--color-amber-bright);
+}
+
+.hero-sub {
+  margin-top: 10px;
+  font-size: 15px;
+  color: var(--color-muted);
+  max-width: 52ch;
+}
+
+/* ============ 产品索引 Products ============ */
+.products {
+  padding-bottom: 84px;
+}
+
+.section-label {
+  font-size: 12px;
+  color: var(--color-amber);
+  margin-bottom: 26px;
+}
+
+.product-list {
+  border-top: 1px solid var(--color-line);
+}
+
+.product-card {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) 40px;
+  gap: 18px;
+  align-items: center;
+  padding: 26px 8px;
+  border-bottom: 1px solid var(--color-line);
+  transition:
+    background var(--dur) var(--ease-out),
+    padding-left var(--dur) var(--ease-out);
+}
+
+.product-card:hover {
+  background: linear-gradient(90deg, rgba(214, 154, 82, 0.08), transparent 72%);
+  padding-left: 18px;
+}
+
+.product-num {
+  font-size: 13px;
+  color: var(--color-amber);
+}
+
+.product-title {
+  font-family: var(--font-display);
+  font-size: clamp(20px, 3vw, 26px);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.product-title-en {
+  margin-left: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.55em;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: var(--color-muted);
+}
+
+.product-slogan {
+  display: block;
+  margin-top: 6px;
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+.product-arrow {
+  justify-self: end;
+  font-size: 18px;
+  color: var(--color-muted);
+  transition:
+    color var(--dur) var(--ease-out),
+    transform var(--dur) var(--ease-out);
+}
+
+.product-card:hover .product-arrow {
+  color: var(--color-amber-bright);
+  transform: translateX(6px);
+}
+
+/* ============ 页脚 Footer ============ */
+.footer {
+  padding: 60px 0 48px;
+  border-top: 1px solid var(--color-line);
+}
+
+.footer-cta {
+  margin-top: 20px;
+  font-family: var(--font-display);
+  font-size: clamp(20px, 3vw, 28px);
+  font-weight: 500;
+}
+
+.footer-mail {
+  display: inline-block;
+  margin-top: 18px;
+  font-size: 15px;
+  color: var(--color-amber-bright);
+  border-bottom: 1px solid rgba(237, 189, 121, 0.4);
+  padding-bottom: 2px;
+  transition: border-color var(--dur) var(--ease-out);
+}
+
+.footer-mail:hover {
+  border-color: var(--color-amber-bright);
+}
+
+.footer-meta {
+  margin-top: 44px;
+  font-size: 12px;
+  color: rgba(238, 229, 213, 0.4);
+}
+
+/* ============ 响应式 Responsive ============ */
+@media (max-width: 640px) {
+  .header-inner {
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+
+  .nav {
+    gap: 16px;
+  }
+
+  .nav-en {
+    display: none;
+  }
+
+  .brand-zh {
+    display: none;
+  }
+
+  .product-card {
+    grid-template-columns: 38px minmax(0, 1fr) 22px;
+    gap: 12px;
+    padding: 20px 4px;
+  }
+
+  .product-title-en {
+    display: block;
+    margin: 4px 0 0;
+  }
+}
