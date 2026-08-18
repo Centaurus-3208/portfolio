@@ -1,0 +1,12 @@
+# Render Blueprint：部署 FastAPI 后端（免费 Web Service）
+# 用法：在 Render 上 "New → Blueprint" 选择本仓库，或手动创建 Web Service（rootDir=backend）。
+# 前端通过 NEXT_PUBLIC_BACKEND_URL 环境变量指向此服务的地址。
+services:
+  - type: web
+    name: econometrics-lab-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "uvicorn app.main:app --host 0.0.0.0 --port $PORT"
+    healthCheckPath: /api/health
