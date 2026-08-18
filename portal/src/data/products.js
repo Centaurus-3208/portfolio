@@ -2,11 +2,11 @@
 // 每个子产品上线后，把 url 换成它真正的链接即可。
 export const products = [
   {
-    zh: '记账本',
-    en: 'Ledger',
-    url: '#',
-    sloganZh: '每一笔支出都心里有数，月度去向一图看尽。',
-    sloganEn: 'Every expense accounted for.',
+    zh: 'ETF 研究终端',
+    en: 'ETF Research Terminal',
+    url: 'https://centaurus-etf.netlify.app',
+    sloganZh: '市场概览、基金分析、动量策略回测，一屏尽览。',
+    sloganEn: 'Research. Analyze. Backtest.',
   },
   {
     zh: '成绩计算器',
