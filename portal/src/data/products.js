@@ -9,11 +9,11 @@ export const products = [
     sloganEn: 'Research. Analyze. Backtest.',
   },
   {
-    zh: '成绩计算器',
-    en: 'GradeCalc',
-    url: '#',
-    sloganZh: '输入学分与分数，绩点与加权一算便知。',
-    sloganEn: 'Credits and GPA, at a glance.',
+    zh: '计量经济学工作台',
+    en: 'Econometrics Lab',
+    url: 'https://centaurus-econometrics.netlify.app',
+    sloganZh: '数据→质量→描述统计→回归→论文级表格→图形→导出的完整实证流程。',
+    sloganEn: 'From raw data to publishable results.',
   },
   {
     zh: '课程表',
